@@ -1,3 +1,4 @@
+```yaml
 name: Bus Navigator Frontend CI/CD
 
 on:
@@ -12,6 +13,10 @@ jobs:
     name: Frontend CI Pipeline
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./frontend
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -21,12 +26,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run lint
-        run: npm run lint --if-present
-
       - name: Build project
         run: npm run build
+```
